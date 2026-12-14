@@ -63,6 +63,14 @@ who finished, one row per trial. It contains no platform IDs, demographics, or
 free-text answers. `pilot/results_summary.txt` lists the condition means and the
 mixed-model results reported in the manuscript.
 
+`pilot/random_slopes.R` refits the model with random slopes for condition (R with
+dplyr, lmerTest, and emmeans; run `Rscript paper/pilot/random_slopes.R`). It prints
+the random-intercepts model, the model with correlated slopes for participants and
+faces (which is singular), and the critical comparison (doppelgangers vs. new
+cross-category faces) fitted to those trials alone with random intercepts and slopes
+for participants and faces, as reported in the manuscript. Its output is saved in
+`pilot/random_slopes_results.txt`.
+
 | Column | Contents |
 |--------|----------|
 | `participant` | Random participant label |
