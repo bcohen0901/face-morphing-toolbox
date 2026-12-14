@@ -47,7 +47,7 @@ plt.rcParams.update(
     }
 )
 
-src = open(APP).read()
+src = open(APP, encoding="utf-8").read()
 lib = types.ModuleType("toolbox")
 lib.__file__ = APP
 exec(compile(src[: src.find("st.set_page_config")], APP, "exec"), lib.__dict__)
@@ -375,7 +375,7 @@ def figure_trust(ident="WM-004"):
     All three averages are built the same way from the same photographs, so the
     panels differ only in the average the face's deviation is added to.
     """
-    with open(os.path.join(HERE, "trust_faces.txt")) as f:
+    with open(os.path.join(HERE, "trust_faces.txt"), encoding="utf-8") as f:
         rows = [ln.split() for ln in f if ln.strip() and not ln.startswith("#")]
     high = [i for k, i in rows if k == "high"]
     low = [i for k, i in rows if k == "low"]

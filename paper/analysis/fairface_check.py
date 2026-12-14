@@ -52,7 +52,7 @@ for npz in ("embeddings_fairface_levels.npz",):
                         mean_p_intended=float(probs[:, idx].sum(1).mean()),
                     )
                 )
-with open(os.path.join(HERE, "fairface_check.csv"), "w", newline="") as f:
+with open(os.path.join(HERE, "fairface_check.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)

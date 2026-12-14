@@ -17,7 +17,7 @@ def stim_dir():
 
 def identities():
     """The 76 identities in identities.txt, as (group, number) pairs."""
-    with open(os.path.join(HERE, "identities.txt")) as f:
+    with open(os.path.join(HERE, "identities.txt"), encoding="utf-8") as f:
         lines = [
             line.strip() for line in f if line.strip() and not line.startswith("#")
         ]

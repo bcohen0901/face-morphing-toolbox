@@ -75,6 +75,6 @@ out = dict(
     different_person_p99=float(np.percentile(diff, 99)),
     n_different_pairs=len(diff),
 )
-with open(os.path.join(HERE, "benchmark.json"), "w") as f:
+with open(os.path.join(HERE, "benchmark.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, indent=2)
 print(json.dumps(out, indent=2))

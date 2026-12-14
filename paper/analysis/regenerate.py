@@ -45,7 +45,7 @@ OTHER = {"A": "W", "W": "A"}
 
 def load_lib():
     """Load the Toolbox's transformation code from app/app.py without starting the Streamlit UI."""
-    src = open(APP).read()
+    src = open(APP, encoding="utf-8").read()
     lib = types.ModuleType("toolbox")
     lib.__file__ = APP
     exec(compile(src[: src.find("st.set_page_config")], APP, "exec"), lib.__dict__)

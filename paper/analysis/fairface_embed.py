@@ -139,7 +139,7 @@ def benchmark():
         different_person_sd=float(np.std(diff, ddof=1)),
         different_person_p99=float(np.percentile(diff, 99)),
     )
-    with open(os.path.join(HERE, "benchmark_fairface.json"), "w") as f:
+    with open(os.path.join(HERE, "benchmark_fairface.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     print(json.dumps(out, indent=2))
 

@@ -154,7 +154,8 @@ def describe(x, y, label):
 with open(
     os.path.join(
         HERE, "benchmark.json" if MODEL == "arcface" else f"benchmark_{MODEL}.json"
-    )
+    ),
+    encoding="utf-8",
 ) as f:
     bench = json.load(f)
 results = {}
@@ -248,6 +249,6 @@ for ax, set_name in zip(axes, SETS):
 axes[0].set_ylabel(f"Cosine similarity of {MODEL_NAME} embeddings")
 fig.tight_layout()
 fig.savefig(os.path.join(HERE, f"embedding_similarity{SUFFIX}.png"), dpi=300)
-with open(os.path.join(HERE, f"results{SUFFIX}.json"), "w") as f:
+with open(os.path.join(HERE, f"results{SUFFIX}.json"), "w", encoding="utf-8") as f:
     json.dump(results, f, indent=2)
 print(json.dumps(results, indent=2))

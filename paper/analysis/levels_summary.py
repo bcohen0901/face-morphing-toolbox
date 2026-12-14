@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix"})
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-lev = json.load(open(os.path.join(HERE, "results_levels.json")))
+lev = json.load(open(os.path.join(HERE, "results_levels.json"), encoding="utf-8"))
 
 ORDER = ["c30_t20", "c50_t50", "c75_t75", "c100_t100"]
 XLAB = ["0.30 / 0.20", "0.50 / 0.50", "0.75 / 0.75", "1.00 / 1.00"]
@@ -59,7 +59,7 @@ def row(r):
 
 
 rows = [(f"Toolbox, color/texture {x}", row(lev[k])) for k, x in zip(ORDER, XLAB)]
-with open(os.path.join(HERE, "levels_summary.csv"), "w", newline="") as f:
+with open(os.path.join(HERE, "levels_summary.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["Stimuli"] + list(rows[0][1]))
     for name, r in rows:
@@ -76,7 +76,7 @@ ax.set_ylabel("Mean cosine similarity (ArcFace)", fontsize=9)
 ax.set_ylim(0, 0.9)
 for side in ("top", "right"):
     ax.spines[side].set_visible(False)
-bench = json.load(open(os.path.join(HERE, "benchmark.json")))
+bench = json.load(open(os.path.join(HERE, "benchmark.json"), encoding="utf-8"))
 ax.axhline(bench["same_person_mean"], color="#52514e", lw=0.8, ls="--", zorder=0)
 ax.text(
     3.2,

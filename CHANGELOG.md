@@ -1,5 +1,11 @@
 # Changelog
 
+## Paper scripts (2026-12-14)
+
+- The figure and analysis scripts in `paper/` now read and write text files
+  as UTF-8. On Windows, reading `app.py` with the default encoding failed.
+  The app itself is unchanged (still 1.2.0).
+
 ## 1.2.0 (2026-10-26)
 
 - Edge fill. Pixels at the very edge of the face in the source photograph and
